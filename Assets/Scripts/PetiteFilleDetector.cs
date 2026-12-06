@@ -21,18 +21,15 @@ public class PetiteFilleDetector : MonoBehaviour, ITunnelingVignetteProvider
         if (other.CompareTag("LeftHand"))
         {
             leftHandInside = true;
-            Debug.Log("Left hand entered the box");
         }
 
         if (other.CompareTag("RightHand"))
         {
             rightHandInside = true;
-            Debug.Log("Right hand entered the box");
         }
 
         if (AreEyesCovered)
         {
-            Debug.Log("Both hands inside the ride");
             vignetteController.BeginTunnelingVignette(this);
         }
     }
@@ -42,24 +39,16 @@ public class PetiteFilleDetector : MonoBehaviour, ITunnelingVignetteProvider
         if (other.CompareTag("LeftHand"))
         {
             leftHandInside = false;
-            Debug.Log("Left hand exited the box");
         }
 
         if (other.CompareTag("RightHand"))
         {
             rightHandInside = false;
-            Debug.Log("Right hand exited the box");
         }
 
         if (!AreEyesCovered)
         {
-            Debug.Log("Not enough hands inside the ride");
             vignetteController.EndTunnelingVignette(this);
         }
-    }
-
-    void Update()
-    {
-        
     }
 }
