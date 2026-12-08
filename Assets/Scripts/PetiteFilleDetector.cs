@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Comfort;
 
@@ -7,6 +8,7 @@ public class PetiteFilleDetector : MonoBehaviour, ITunnelingVignetteProvider
     private bool rightHandInside;
 
     public bool AreEyesCovered => leftHandInside && rightHandInside;
+    public Action<bool> OnEyeCoveredEvent;
 
     [SerializeField]
     private TunnelingVignetteController vignetteController;
@@ -31,6 +33,7 @@ public class PetiteFilleDetector : MonoBehaviour, ITunnelingVignetteProvider
         if (AreEyesCovered)
         {
             vignetteController.BeginTunnelingVignette(this);
+            OnEyeCoveredEvent?.Invoke(true);
         }
     }
 
@@ -49,6 +52,7 @@ public class PetiteFilleDetector : MonoBehaviour, ITunnelingVignetteProvider
         if (!AreEyesCovered)
         {
             vignetteController.EndTunnelingVignette(this);
+            OnEyeCoveredEvent?.Invoke(false);
         }
     }
 }
