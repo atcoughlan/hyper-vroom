@@ -12,9 +12,13 @@ public class SanityComponent : MonoBehaviour
 
     [SerializeField] private int SanityLevel = 100;
 
+    [SerializeField] private DamageVignetteProvider damageVignette;
+
     public void DamageSanity(int damage)
     {
         SanityLevel -= damage;
+
+        damageVignette.TriggerDamageVignette();
 
         OnSanityDamaged?.Invoke(SanityLevel, damage);
 
